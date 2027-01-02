@@ -1,4 +1,51 @@
-:root {
+/* Correction mobile LEMM 2 : position du chat */
+@media (max-width: 760px) {
+  .assistant-dialog {
+    position: fixed !important;
+    inset: 8px !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .assistant-dialog .dialog-header {
+    flex: 0 0 auto !important;
+  }
+  #chat-messages {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .chat-bubble {
+    font-size: 14.5px !important;
+  }
+}/* Mouvement au scroll LEMM */
+.lemm-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.lemm-reveal.lemm-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.photo-frame.lemm-reveal,
+.product-card.lemm-reveal {
+  transform: translateY(34px) scale(.98);
+}
+.photo-frame.lemm-reveal.lemm-visible,
+.product-card.lemm-reveal.lemm-visible {
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lemm-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}:root {
   color-scheme: light;
   --ink: #211a17;
   --ink-soft: #473a34;
@@ -374,4 +421,69 @@ dialog::backdrop { background: rgb(20 15 12 / 57%); backdrop-filter: blur(3px); 
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+/* Correction mobile LEMM : image hero + chat */
+@media (max-width: 1024px) {
+  .hero-image-frame {
+    height: auto !important;
+    aspect-ratio: auto !important;
+  }
+  .hero-image-frame img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-note {
+    max-width: 72% !important;
+  }
+  .assistant-dialog {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: calc(100dvh - 16px) !important;
+    max-height: calc(100dvh - 16px) !important;
+    margin: auto !important;
+  }
+  .assistant-dialog[open] {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #chat-messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px !important;
+  }
+  .chat-bubble {
+    max-width: 86% !important;
+    font-size: 15px !important;
+    line-height: 1.55 !important;
+    padding: 10px 12px !important;
+    overflow-wrap: anywhere;
+  }
+  .chat-bubble.user {
+    max-width: 82% !important;
+    margin-left: auto !important;
+  }
+  .quick-questions {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .quick-questions button {
+    flex: 0 0 auto !important;
+  }
+  .assistant-disclaimer {
+    font-size: 10.5px !important;
+    line-height: 1.35 !important;
+    flex: 0 0 auto !important;
+  }
+  .chat-form {
+    flex: 0 0 auto !important;
+  }
 }
